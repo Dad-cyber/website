@@ -32,7 +32,23 @@ textarea{min-height:82px;resize:vertical}.toolbar h2{font-size:17px;margin:0 0 1
 .empty{text-align:center;padding:32px;color:var(--muted);background:white;border:1px dashed #cbd5df;border-radius:10px}
 footer{color:var(--muted);font-size:11px;line-height:1.5;margin-top:15px}
 @media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.filters,.body,.reviewgrid{grid-template-columns:1fr}.head{flex-direction:column}}
-</style><link rel="stylesheet" href="css/site-shell.css">
+
+/* BIO-CHIP site shell: header, navigation and footer */
+.bc-header{min-height:72px;padding:9px clamp(16px,3.5vw,54px);display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:1000;background:rgba(3,18,35,.94);border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 8px 30px rgba(0,0,0,.18);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#f8fbff}
+.bc-logo-area{display:flex;align-items:center;gap:9px;white-space:nowrap}.bc-logo-circle{width:40px;height:40px;border:1px solid rgba(255,210,145,.8);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;color:#ffe1ad;background:rgba(255,170,70,.08)}.bc-logo-text{font-size:14px;font-weight:800;color:#fff}.bc-logo-text span{color:#ffd18b}
+.bc-divider{width:1px;height:28px;background:rgba(255,255,255,.2);flex:none}.bc-event{display:flex;flex-direction:column;gap:4px;color:#d1dce7;font-size:11px;line-height:1.35}.bc-event strong{color:#fff;font-size:12px;font-weight:600;max-width:290px}
+.bc-nav{margin-left:auto;display:flex;align-items:center;gap:2px}.bc-nav>a,.bc-drop-trigger{display:inline-flex;align-items:center;padding:8px 9px;border:1px solid transparent;border-radius:9px;background:transparent;color:#edf5fb;text-decoration:none;font:600 12px Arial,sans-serif;white-space:nowrap;cursor:pointer}.bc-nav>a:hover,.bc-drop-trigger:hover{color:#ffe0ae;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.13)}
+.bc-dropdown{position:relative}.bc-drop-menu{display:none;position:absolute;top:40px;left:0;width:205px;padding:6px;background:rgba(5,24,43,.98);border:1px solid rgba(255,255,255,.2);border-radius:12px;box-shadow:0 16px 45px rgba(0,0,0,.3);z-index:1200}.bc-drop-menu.open{display:block}.bc-drop-menu a{display:block;padding:9px 10px;border-radius:7px;color:#e8f1f8;text-decoration:none;font-size:12px}.bc-drop-menu a:hover{background:rgba(255,164,66,.14);color:#ffd18b}.bc-nav>a.bc-register{margin-left:5px;background:linear-gradient(135deg,#ff9a35,#d9651f);color:#fff;border-color:rgba(255,224,174,.48);padding:9px 13px}
+.bc-hamburger{display:none;margin-left:auto;padding:8px;border:1px solid rgba(255,255,255,.2);border-radius:9px;background:rgba(255,255,255,.08);cursor:pointer}.bc-hamburger span{display:block;width:20px;height:2px;margin:4px 0;border-radius:2px;background:#fff}
+.bc-mobile-nav{display:none;position:fixed;top:72px;left:0;right:0;bottom:0;z-index:999;overflow-y:auto;background:rgba(3,20,36,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid rgba(255,255,255,.13)}.bc-mobile-nav.open{display:block}.bc-mobile-inner{padding:10px 0 24px}.bc-mobile-inner>a{display:block;padding:13px 20px;color:#f4f8fb;text-decoration:none;font-size:13px;font-weight:600;border-bottom:1px solid rgba(255,255,255,.08)}.bc-mobile-group{border-bottom:1px solid rgba(255,255,255,.08)}.bc-mobile-heading{padding:13px 20px;color:#f4f8fb;font-size:13px;font-weight:600;cursor:pointer}.bc-mobile-sub{display:none;padding:4px 0;background:rgba(255,255,255,.035)}.bc-mobile-group.open .bc-mobile-sub{display:block}.bc-mobile-sub a{display:block;padding:10px 32px;color:#b9c9d8;text-decoration:none;font-size:12px}.bc-mobile-register{margin:14px 20px 0;background:linear-gradient(135deg,#ff9a35,#d9651f);border-radius:9px;text-align:center}
+.bc-admin-actions{max-width:1200px;margin:18px auto 0;padding:0 16px;display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}.bc-admin-actions button,.bc-admin-actions a{border:0;border-radius:7px;padding:10px 13px;font-weight:bold;cursor:pointer;text-decoration:none;font-size:12px}.bc-admin-actions .light{background:#e8f0f5;color:#12304a}.bc-admin-actions .danger{background:#fff0ef;color:#b42318}
+.bc-footer{margin:34px 0 0!important;padding:28px clamp(16px,4vw,60px) 14px;background:linear-gradient(180deg,#061d36,#03172d);border-top:1px solid rgba(255,255,255,.13);color:#d1dce7!important;font-size:12px!important;line-height:1.5!important}.bc-footer-main{max-width:1400px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}.bc-footer-brand{display:flex;align-items:center;gap:12px;min-width:230px}.bc-footer-circle{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,210,145,.75);border-radius:50%;color:#ffe1ad;font-size:9px;font-weight:800;flex:none}.bc-footer-brand strong{display:block;color:#fff;font-size:14px}.bc-footer-brand p{margin:4px 0 0;color:#b9c9d8;font-size:11px;max-width:270px}.bc-footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 15px}.bc-footer-links a{color:#d1dce7;text-decoration:none;font-size:11px}.bc-footer-links a:hover{color:#ffd18b}.bc-footer-social{display:flex;gap:9px;color:#ffd18b;font-weight:700}.bc-footer-bottom{max-width:1400px;margin:18px auto 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.11);display:flex;justify-content:space-between;gap:10px;color:#8299ad;font-size:10px}
+@media(max-width:1100px){.bc-event strong{max-width:220px}.bc-nav>a,.bc-drop-trigger{font-size:11px;padding:7px 6px}}
+@media(max-width:850px){.bc-event,.bc-divider,.bc-nav{display:none}.bc-hamburger{display:block}.bc-mobile-nav{top:72px}}
+@media(max-width:760px){.bc-header{min-height:64px}.bc-mobile-nav{top:64px}.bc-admin-actions{justify-content:flex-start}.bc-footer-main{flex-direction:column;align-items:flex-start}.bc-footer-links{justify-content:flex-start}.bc-footer-bottom{flex-direction:column;gap:4px}}
+@media(max-width:420px){.bc-header{min-height:58px}.bc-mobile-nav{top:58px}.bc-logo-circle{width:34px;height:34px}.bc-logo-text{font-size:12px}}
+</style>
+</head>
 </head>
 <body>
 <div class="bc-header">
@@ -75,10 +91,15 @@ footer{color:var(--muted);font-size:11px;line-height:1.5;margin-top:15px}
 <select id="categoryFilter"><option value="">All categories</option></select>
 </div><p id="resultCount" class="meta">Loading…</p></section>
 <section id="submissionList"><div class="empty">Checking administrator access…</div></section>
-<footer class="bc-footer"><div class="bc-footer-main"><div class="bc-footer-brand"><div class="bc-footer-circle">BIO-CHIP</div><div><strong>BIO-CHIP 2027</strong><p>International Conference Cum Workshop on Microsystems &amp; Bio-Chip</p></div></div><div class="bc-footer-links"><a href="/">Home</a><a href="/authors/Abstract%20categories/">Call for Abstracts</a><a href="/authors/">Abstract Submission</a><a href="/attendees/registration/">Attendees</a><a href="/program/">Program</a><a href="/exhibitors/">Exhibitors</a><a href="/conference/about/">Conference</a><a href="/contact/">Contact</a></div><div class="bc-footer-social"><span>in</span><span>𝕏</span><span>▶</span></div></div><div class="bc-footer-bottom"><span>© 2027 BIO-CHIP Conference. All Rights Reserved.</span><span>Chennai, India</span></div></footer>
 </main>
+<footer class="bc-footer"><div class="bc-footer-main"><div class="bc-footer-brand"><div class="bc-footer-circle">BIO-CHIP</div><div><strong>BIO-CHIP 2027</strong><p>International Conference Cum Workshop on Microsystems &amp; Bio-Chip</p></div></div><div class="bc-footer-links"><a href="/">Home</a><a href="/authors/Abstract%20categories/">Call for Abstracts</a><a href="/authors/">Abstract Submission</a><a href="/attendees/registration/">Attendees</a><a href="/program/">Program</a><a href="/exhibitors/">Exhibitors</a><a href="/conference/about/">Conference</a><a href="/contact/">Contact</a></div><div class="bc-footer-social"><span>in</span><span>𝕏</span><span>▶</span></div></div><div class="bc-footer-bottom"><span>© 2027 BIO-CHIP Conference. All Rights Reserved.</span><span>Chennai, India</span></div></footer>
 <script type="module">
-import { supabase } from "./js/supabase-config.js";
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const SUPABASE_URL = "https://ehtowrvqkjymqggmmqjx.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xKKs_CoegzhSnq0O94jhUA_XTyqFysa";
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+});
 
 const $ = id => document.getElementById(id);
 const state = { submissions: [], authors: new Map(), files: new Map(), withdrawals: new Map(), busy: new Set() };
@@ -534,8 +555,9 @@ $("signOutBtn").addEventListener("click", signOut);
     try {
         if (await verifyAdmin()) await load();
     } catch (e) {
+        console.error("Admin dashboard initialisation failed:", e);
         message(e.message || "Dashboard initialisation failed.", "error");
-        $("submissionList").innerHTML = '<div class="empty">Unable to load the admin dashboard. Check the error above.</div>';
+        $("submissionList").innerHTML = '<div class="empty">Unable to load the admin dashboard. Check the error shown above.</div>';
     }
 })();
 </script>
