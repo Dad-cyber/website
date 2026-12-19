@@ -1,0 +1,1203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#03172d"><title>Admin Review | BIO-CHIP 2027</title><style>
+:root{--navy:#03172d;--deep:#061d36;--glass:rgba(7,27,48,.72);--line:rgba(255,255,255,.18);--white:#f8fbff;--muted:#c0cfdd;--sun:#ff9b38;--gold:#ffd18b;--cyan:#6ed4e8;--ink:#f8fbff;--brand:#ff9b38}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:var(--white);background:radial-gradient(circle at 18% 12%,rgba(255,145,54,.13),transparent 28%),linear-gradient(180deg,#04182e 0%,#011620 100%);font-size:15px;line-height:1.6}
+a{color:var(--gold);text-decoration:none}a:hover{color:#fff}
+.bc-header{min-height:66px;display:flex;align-items:center;gap:14px;padding:10px 4%;position:sticky;top:0;z-index:1000;background:rgba(3,18,35,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.bc-logo-area{display:flex;align-items:center;gap:9px;white-space:nowrap}.bc-logo-circle{width:36px;height:36px;border:1px solid rgba(255,210,145,.8);border-radius:50%;display:grid;place-items:center;font-size:8px;font-weight:800;color:#ffe1ad;background:rgba(255,170,70,.08)}
+.bc-logo-text{font-size:14px;font-weight:800;color:#fff}.bc-logo-text span{color:var(--gold)}
+.bc-divider{height:27px;width:1px;background:rgba(255,255,255,.18);flex:none}
+.bc-event{display:flex;flex-direction:column;gap:2px;color:#d1dce7;font-size:12px;line-height:1.35}.bc-event strong{font-size:12px;color:#fff}
+.bc-nav{margin-left:auto;display:flex;align-items:center;gap:3px}.bc-nav>a,.bc-drop-trigger{color:#edf5fb;font-size:12px;font-weight:600;padding:8px 9px;border:1px solid transparent;border-radius:8px;background:none;cursor:pointer;font-family:inherit}
+.bc-nav>a:hover,.bc-drop-trigger:hover{color:var(--gold);background:rgba(255,255,255,.08)}
+.bc-dropdown{position:relative}.bc-drop-menu{display:none;position:absolute;top:40px;left:0;min-width:190px;padding:6px;background:rgba(5,24,43,.97);border:1px solid var(--line);border-radius:10px;box-shadow:0 16px 40px #0008}.bc-drop-menu.open{display:block}.bc-drop-menu a{display:block;padding:9px 10px;font-size:12px;color:#e8f1f8;border-radius:6px}.bc-drop-menu a:hover{background:#ffffff12;color:var(--gold)}
+.bc-register,.bc-mobile-register{background:linear-gradient(135deg,#ff9a35,#d9651f)!important;color:white!important;border-radius:8px;padding:9px 13px!important}
+.bc-hamburger{display:none;margin-left:auto;background:#ffffff10;border:1px solid var(--line);border-radius:8px;padding:8px;cursor:pointer}.bc-hamburger span{display:block;width:20px;height:2px;background:white;margin:4px}
+.bc-mobile-nav{display:none;position:fixed;inset:66px 0 0;background:rgba(3,20,36,.97);z-index:999;overflow:auto;padding:10px 18px 28px}.bc-mobile-nav.open{display:block}.bc-mobile-nav a{display:block;padding:12px 4px;color:#f4f8fb;border-bottom:1px solid #ffffff12;font-size:13px}.bc-mobile-group{border-bottom:1px solid #ffffff12}.bc-mobile-heading{padding:13px 4px;font-weight:700;cursor:pointer}.bc-mobile-sub{display:none;padding-left:14px}.bc-mobile-group.open .bc-mobile-sub{display:block}.bc-mobile-sub a{color:var(--muted);font-size:12px}.bc-mobile-register{margin:15px 0;text-align:center}
+.bc-footer{margin-top:42px;background:#020f1f;border-top:1px solid var(--line);color:#9eb0c1}.bc-footer-main{display:flex;align-items:center;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:25px 5%}.bc-footer-brand{display:flex;align-items:center;gap:12px}.bc-footer-circle{width:38px;height:38px;border:1px solid #ffd18b;border-radius:50%;display:grid;place-items:center;font-size:8px;color:#ffd18b;font-weight:800}.bc-footer-brand strong{color:white}.bc-footer-brand p{font-size:11px;margin:4px 0 0}.bc-footer-links{display:flex;gap:13px;flex-wrap:wrap}.bc-footer-links a{font-size:11px;color:#c0cfdd}.bc-footer-social{display:flex;gap:12px;color:#ffd18b}.bc-footer-bottom{border-top:1px solid #ffffff12;padding:13px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:10px}
+.wrap{width:min(1100px,92%);margin:0 auto}.hero{text-align:center;padding:64px 0 32px}.eyebrow{color:var(--gold);font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.hero h1{font-size:clamp(34px,5vw,56px);line-height:1.1;margin:14px 0}.hero .lead{font-size:17px;color:#e4edf5;line-height:1.7}.hero .sub{color:var(--muted);max-width:760px;margin:18px auto;line-height:1.7}.dates{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0}.date{border:1px solid var(--line);background:#ffffff0c;border-radius:12px;padding:13px 18px;min-width:220px}.date strong{display:block;color:var(--gold);margin-bottom:4px}
+.section{padding:22px 0 54px}.panel{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:clamp(22px,4vw,36px);backdrop-filter:blur(14px);box-shadow:0 18px 50px #0003;color:var(--white)}.panel h2{font-size:22px;margin:0 0 12px}.panel p,.panel li{color:var(--muted);line-height:1.75}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}.step{border:1px solid var(--line);background:#ffffff08;border-radius:13px;padding:19px}.step b{color:var(--gold);display:block;margin-bottom:7px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.btn,.button{display:inline-block;text-decoration:none;border-radius:9px;padding:12px 18px;font-weight:700;background:linear-gradient(135deg,#ff9a35,#d9651f);color:white;border:1px solid #ffe0ae66;cursor:pointer;font-family:inherit}.btn.secondary,.button.secondary{background:#ffffff12;border:1px solid var(--line);color:white}.btn:hover,.button:hover{filter:brightness(1.08)}
+.note{border-left:3px solid var(--sun);padding:10px 16px;background:#ff9b3814;margin-top:20px}.links{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}.links a{color:var(--gold)}
+.auth-wrap{width:min(94%,540px);margin:42px auto 56px}.page-wrap{width:min(94%,980px);margin:32px auto 55px}.panel.wide{padding:clamp(20px,4vw,34px)}
+h1{font-size:30px;color:white}h2{font-size:20px;color:white;margin-top:22px}h3{color:white}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px;color:#eaf2f8}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #ffffff30;border-radius:7px;font:inherit;color:#f8fbff;background:#061d36;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #6ed4e822}input::placeholder,textarea::placeholder{color:#93a8bb}textarea{resize:vertical}
+input[type=file]{padding:9px}.full{width:100%;margin-top:18px}.message{min-height:22px;white-space:pre-wrap;color:var(--muted)}.message.error,.error{color:#ffaaa2}.message.success,.success{color:#9be2b6}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}.author-entry,.submission-card{border:1px solid var(--line);border-radius:9px;padding:15px;margin:12px 0;background:#ffffff08}
+.muted{color:var(--muted)}.dashboard-container{width:min(1100px,94%);margin:30px auto 55px}.dashboard-container .panel{margin:15px 0}.submission-card{padding:22px}.submission-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.reference-number{font-weight:800;color:var(--gold)}.status-badge{display:inline-block;border:1px solid #ffffff30;border-radius:30px;padding:4px 10px;color:var(--cyan);font-size:11px}.submission-meta{color:var(--muted);font-size:13px}.dashboard-error{color:#ffaaa2}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:1050px){.bc-nav{display:none}.bc-hamburger{display:block}.bc-event{font-size:11px}}
+@media(max-width:700px){.bc-header{gap:9px}.bc-divider{display:none}.bc-event{display:none}.grid{grid-template-columns:1fr}.hero{padding-top:44px}.date{width:100%}.panel,.panel.wide{padding:20px}.bc-footer-main{align-items:flex-start;flex-direction:column}.bc-footer-links{gap:10px}}
+
+
+:root{--navy:#ffd18b;--blue:#6ed4e8;--ink:#f8fbff;--muted:#b9c9d8;--line:rgba(255,255,255,.18);--bg:#04182e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,sans-serif}
+header{background:var(--navy);color:white;padding:20px} .wrap{max-width:1200px;margin:auto}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{font-size:21px;margin:0 0 5px}header p{margin:0;color:#d5e3ec;font-size:12px}
+main{max-width:1200px;margin:22px auto;padding:0 16px 40px}
+button,a.btn{border:0;border-radius:7px;padding:10px 13px;font-weight:bold;cursor:pointer;text-decoration:none;font-size:12px}
+.primary{background:var(--blue);color:white}.light{background:#e8f0f5;color:var(--navy)}.danger{background:#fff0ef;color:#b42318}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat,.toolbar,.card,.notice{background:rgba(7,27,48,.92);border:1px solid var(--line);border-radius:10px;color:var(--ink)}
+.stat{padding:14px}.stat small{display:block;color:var(--muted)}.stat strong{font-size:24px;display:block;margin-top:5px}
+.toolbar{padding:15px;margin-bottom:15px}.filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:9px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:7px;padding:10px;font:inherit;color:var(--ink);background:#061d36}
+textarea{min-height:82px;resize:vertical}.toolbar h2{font-size:17px;margin:0 0 12px}
+.card{margin:13px 0;overflow:hidden}.head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px}
+.ref{font-size:12px;color:var(--blue);font-weight:bold}.head h3{margin:6px 0;font-size:17px}
+.meta{font-size:12px;color:var(--muted);line-height:1.6}.pill{padding:6px 9px;border-radius:20px;background:#edf2f7;font-size:11px;font-weight:bold;height:max-content;white-space:nowrap}
+.pill.accepted{background:#e8f7ee;color:#16794b}.pill.rejected{background:#fff0ef;color:#b42318}.pill.under_review,.pill.revision_required{background:#fff6df;color:#875d00}
+.body{padding:16px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.section{font-size:13px;color:var(--navy);margin:0 0 8px}
+.abstract{white-space:pre-wrap;line-height:1.6;font-size:13px}.authors{padding-left:18px;line-height:1.6}.presenter{color:#16877a;font-size:10px;font-weight:bold}
+.keyword{display:inline-block;background:#eef4f7;border-radius:20px;padding:4px 8px;margin:3px;font-size:11px}
+.files{padding-left:17px}.files a{color:var(--blue);font-weight:bold}.review{border-top:1px solid var(--line);background:rgba(255,255,255,.035);padding:15px 17px}
+.reviewgrid{display:grid;grid-template-columns:200px 1fr auto;gap:10px;align-items:end}.field label{display:block;color:var(--muted);font-size:11px;font-weight:bold;margin-bottom:5px}
+.notice{padding:12px 14px;margin-bottom:14px}.error{color:#b42318;background:#fff7f6}.success{color:#16794b;background:#f4fbf7}
+.empty{text-align:center;padding:32px;color:var(--muted);background:rgba(7,27,48,.92);border:1px dashed var(--line);border-radius:10px}
+footer{color:var(--muted);font-size:11px;line-height:1.5;margin-top:15px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.filters,.body,.reviewgrid{grid-template-columns:1fr}.head{flex-direction:column}}
+
+/* BIO-CHIP 2027 website header — adapted from the supplied homepage code */
+.header{
+  min-height:62px;height:auto;background:rgba(3,18,35,.72);
+  border-bottom:1px solid rgba(255,255,255,.16);
+  backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);
+  display:flex;align-items:center;padding:8px 3%;gap:0;
+  position:sticky;top:0;left:0;right:0;z-index:1000;
+  box-shadow:0 8px 30px rgba(0,0,0,.15)
+}
+.header:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,210,145,.65),transparent);pointer-events:none}
+.logo-area{display:flex;align-items:center;gap:9px;white-space:nowrap;flex:none}
+.logo-circle{width:36px;height:36px;border:1px solid rgba(255,210,145,.8);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:8px;letter-spacing:-.3px;color:#ffe1ad;background:rgba(255,170,70,.08);box-shadow:inset 0 0 12px rgba(255,173,74,.08),0 0 18px rgba(255,150,50,.12)}
+.logo-text{font-size:14px;font-weight:800;color:#fff;letter-spacing:.2px;white-space:nowrap}
+.logo-text span{color:#ffd18b}
+.header-divider{width:1px;height:28px;background:rgba(255,255,255,.18);margin:0 12px;flex:none}
+.event-details{display:flex;flex-direction:column;gap:2px;font-size:13px;color:#d1dce7;line-height:1.3;min-width:0}
+.event-details strong{font-size:15px;color:#fff;font-weight:600;line-height:1.25;max-width:390px}
+.nav{margin-left:auto;display:flex;align-items:center;gap:2px;flex:none}
+.nav a,.dropdown-trigger{text-decoration:none;color:#edf5fb;font-size:13px;font-weight:600;padding:8px 8px;border:1px solid transparent;border-radius:9px;transition:.25s ease;white-space:nowrap}
+.dropdown-trigger{background:transparent;cursor:pointer;font-family:Arial,Helvetica,sans-serif}
+.nav a:hover,.dropdown-trigger:hover{color:#ffe0ae;background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.13)}
+.dropdown{position:relative}
+.dropdown-menu{position:absolute;top:43px;left:0;width:200px;background:rgba(5,24,43,.96);border:1px solid rgba(255,255,255,.22);border-radius:12px;box-shadow:0 16px 45px rgba(0,0,0,.25);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);display:none;z-index:1200;overflow:auto;padding:5px}
+.dropdown-menu.open{display:block}
+.dropdown-menu a{display:block;padding:9px 11px;font-size:12px;font-weight:500;color:#e8f1f8;border-radius:7px}
+.dropdown-menu a:hover{background:rgba(255,164,66,.14);color:#ffd18b}
+.register{margin-left:5px;background:linear-gradient(135deg,#ff9a35,#d9651f)!important;color:#fff!important;border:1px solid rgba(255,224,174,.48)!important;border-radius:9px!important;padding:8px 12px!important;font-size:12px!important;box-shadow:0 5px 18px rgba(223,102,31,.28)}
+.register:hover{background:linear-gradient(135deg,#ffad4f,#e97428)!important;transform:translateY(-1px)}
+.hamburger{display:none;margin-left:auto;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:9px;cursor:pointer;padding:8px;flex-direction:column;gap:4px;align-items:flex-end}
+.hamburger span{display:block;height:2px;background:#fff;border-radius:2px;transition:all .25s}
+.hamburger span:nth-child(1){width:20px}.hamburger span:nth-child(2){width:14px}.hamburger span:nth-child(3){width:20px}
+.hamburger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);width:20px}.hamburger.open span:nth-child(2){opacity:0}.hamburger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);width:20px}
+.mobile-nav{display:none;position:fixed;top:62px;left:0;right:0;bottom:0;background:rgba(3,20,36,.96);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);z-index:999;overflow-y:auto;border-top:1px solid rgba(255,255,255,.13)}
+.mobile-nav.open{display:block}.mobile-nav-inner{padding:10px 0 24px}
+.mobile-nav a.mobile-top-link{display:block;padding:13px 20px;font-size:13px;font-weight:600;color:#f4f8fb;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile-section{border-bottom:1px solid rgba(255,255,255,.08)}
+.mobile-section-header{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;cursor:pointer;font-size:13px;font-weight:600;color:#f4f8fb;user-select:none}
+.mobile-chevron{font-size:10px;transition:transform .2s;color:#b7c9d8}
+.mobile-section.open .mobile-chevron{transform:rotate(180deg)}
+.mobile-sub{display:none;background:rgba(255,255,255,.035);padding:4px 0}
+.mobile-section.open .mobile-sub{display:block}
+.mobile-sub a{display:block;padding:10px 32px;font-size:12px;color:#b9c9d8;text-decoration:none;font-weight:500}
+.mobile-register{display:block;margin:17px 20px 0;background:linear-gradient(135deg,#ff9a35,#d9651f);color:#fff!important;text-align:center;padding:12px;border-radius:9px;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 7px 20px rgba(217,101,31,.25)}
+@media (min-width:1200px){
+ .header{min-height:68px;padding:8px 3%}
+ .event-details strong{font-size:15px;max-width:390px}
+ .nav a,.dropdown-trigger{font-size:clamp(11px,.82vw,14px);padding:8px clamp(6px,.55vw,10px)}
+}
+@media (min-width:901px) and (max-width:1199px){
+ .header{min-height:60px;padding:7px 2%;gap:0}
+ .header-divider{margin:0 7px}
+ .logo-text{font-size:13px}
+ .event-details strong{font-size:12px;max-width:260px}
+ .nav{gap:0}
+ .nav a,.dropdown-trigger{font-size:10px;padding:6px 5px}
+ .register{padding:7px 9px!important;font-size:10px!important}
+}
+@media (min-width:701px) and (max-width:900px){
+ .header{min-height:58px;padding:6px 3%}
+ .event-details,.header-divider{display:none}
+ .nav{gap:0}
+ .nav a,.dropdown-trigger{font-size:10px;padding:6px 5px}
+ .register{font-size:10px!important;padding:6px 8px!important}
+}
+@media(max-width:700px){
+ .header{height:58px;min-height:58px;padding:0 4%}
+ .event-details,.header-divider,.nav{display:none}
+ .hamburger{display:flex}
+ .mobile-nav{top:58px}
+}
+@media(max-width:400px){
+ .header{height:54px;min-height:54px}
+ .logo-circle{width:32px;height:32px}
+ .logo-text{font-size:11px}
+ .mobile-nav{top:54px}
+}
+
+</style></head><body>
+
+<header class="header">
+  <div class="logo-area">
+    <div class="logo-circle">BIO-CHIP</div>
+    <div class="logo-text">BIO CHIP <span>2027</span></div>
+  </div>
+
+  <div class="header-divider"></div>
+  <div class="event-details">
+    <strong>International Conference Cum Workshop on Microsystems & Bio-chip</strong>
+  </div>
+  <div class="header-divider"></div>
+  <div class="event-details">
+    <span>📍 Chennai, India</span>
+    <span>📅 27–28 August 2027</span>
+  </div>
+
+  <!-- Desktop nav -->
+  <nav class="nav">
+    <a href="/">Home</a>
+    <div class="dropdown">
+      <button class="dropdown-trigger" onclick="toggleDropdown(this)">Authors ▾</button>
+      <div class="dropdown-menu">
+        <a href="/authors/Abstract categories/">Call for Abstracts</a>
+        <a href="/authors/">Abstract Submission</a>
+        <a href="/authors/Submission guidelines/">Submission Guidelines</a>
+        <a href="/authors/Important dates/">Important Dates</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropdown-trigger" onclick="toggleDropdown(this)">Attendees ▾</button>
+      <div class="dropdown-menu">
+        <a href="/attendees/registration/">Registration</a>
+        <a href="/attendees/accommodation/">Accommodation</a>
+        <a href="/attendees/travel/">Travel Information</a>
+        <a href="/attendees/visa/">Visa Information</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropdown-trigger" onclick="toggleDropdown(this)">Program ▾</button>
+      <div class="dropdown-menu">
+        <a href="/program/">Program Overview</a>
+        <a href="/program/">Plenary Sessions</a>
+        <a href="/program/">Technical Sessions</a>
+        <a href="/program/">Poster Sessions</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropdown-trigger" onclick="toggleDropdown(this)">Exhibitors ▾</button>
+      <div class="dropdown-menu">
+        <a href="/exhibitors/">Exhibition</a>
+        <a href="/exhibitors/">Sponsors</a>
+        <a href="/exhibitors/">Sponsorship</a>
+      </div>
+    </div>
+    <div class="dropdown">
+      <button class="dropdown-trigger" onclick="toggleDropdown(this)">Conference ▾</button>
+      <div class="dropdown-menu">
+        <a href="/conference/about/">About</a>
+        <a href="/conference/committee/">Organizing Committee</a>
+        <a href="/conference/venue/">Venue</a>
+      </div>
+    </div>
+    <a href="/contact/">Contact</a>
+    <a href="/attendees/registration/" class="register">Register</a>
+  </nav>
+
+  <!-- Hamburger button (mobile only) -->
+  <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- Mobile nav drawer -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-inner">
+
+    <a href="/" class="mobile-top-link">Home</a>
+
+    <div class="mobile-section">
+      <div class="mobile-section-header" onclick="toggleSection(this)">
+        Authors <span class="mobile-chevron">▾</span>
+      </div>
+      <div class="mobile-sub">
+        <a href="/authors/Abstract categories/">Call for Abstracts</a>
+        <a href="/authors/">Abstract Submission</a>
+        <a href="/authors/Submission guidelines/">Submission Guidelines</a>
+        <a href="/authors/Important dates/">Important Dates</a>
+      </div>
+    </div>
+
+    <div class="mobile-section">
+      <div class="mobile-section-header" onclick="toggleSection(this)">
+        Attendees <span class="mobile-chevron">▾</span>
+      </div>
+      <div class="mobile-sub">
+        <a href="/attendees/registration/">Registration</a>
+        <a href="/attendees/accommodation/">Accommodation</a>
+        <a href="/attendees/travel/">Travel Information</a>
+        <a href="/attendees/visa/">Visa Information</a>
+      </div>
+    </div>
+
+    <div class="mobile-section">
+      <div class="mobile-section-header" onclick="toggleSection(this)">
+        Program <span class="mobile-chevron">▾</span>
+      </div>
+      <div class="mobile-sub">
+        <a href="/program/">Program Overview</a>
+        <a href="/program/">Plenary Sessions</a>
+        <a href="/program/">Technical Sessions</a>
+        <a href="/program/">Poster Sessions</a>
+      </div>
+    </div>
+
+    <div class="mobile-section">
+      <div class="mobile-section-header" onclick="toggleSection(this)">
+        Exhibitors <span class="mobile-chevron">▾</span>
+      </div>
+      <div class="mobile-sub">
+        <a href="/exhibitors/">Exhibition</a>
+        <a href="/exhibitors/">Sponsors</a>
+        <a href="/exhibitors/">Sponsorship</a>
+      </div>
+    </div>
+
+    <div class="mobile-section">
+      <div class="mobile-section-header" onclick="toggleSection(this)">
+        Conference <span class="mobile-chevron">▾</span>
+      </div>
+      <div class="mobile-sub">
+        <a href="/conference/about/">About</a>
+        <a href="/conference/committee/">Organizing Committee</a>
+        <a href="/conference/venue/">Venue</a>
+      </div>
+    </div>
+
+    <a href="/contact/" class="mobile-top-link">Contact</a>
+    <a href="/attendees/registration/" class="mobile-register">Register Now →</a>
+
+  </div>
+</div>
+<main>
+<div id="message" aria-live="polite"></div>
+<section class="stats">
+<div class="stat"><small>Total loaded</small><strong id="statTotal">—</strong></div>
+<div class="stat"><small>Submitted</small><strong id="statSubmitted">—</strong></div>
+<div class="stat"><small>Under review</small><strong id="statReview">—</strong></div>
+<div class="stat"><small>Accepted / rejected</small><strong id="statDecision">—</strong></div>
+</section>
+<section class="toolbar"><h2>Abstract submissions</h2>
+<div class="filters">
+<input id="searchInput" type="search" placeholder="Search reference, title, author, email, keyword">
+<select id="statusFilter"><option value="">All statuses</option><option value="submitted">Submitted</option><option value="under_review">Under Review</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option><option value="revision_required">Revision Required</option></select>
+<select id="categoryFilter"><option value="">All categories</option></select>
+</div><p id="resultCount" class="meta">Loading…</p></section>
+<section id="submissionList"><div class="empty">Checking administrator access…</div></section>
+<footer>PDF links are private, time-limited links. Review updates are recorded in submission history. Author portal files and workflows are not modified by this page.</footer>
+</main>
+
+
+<footer class="bc-footer"><div class="bc-footer-main">
+ <div class="bc-footer-brand"><div class="bc-footer-circle">BIO-CHIP</div><div><strong>BIO-CHIP 2027</strong><p>International Conference Cum Workshop on Microsystems &amp; Bio-Chip</p></div></div>
+ <div class="bc-footer-links"><a href="/">Home</a><a href="/authors/Abstract%20categories/">Call for Abstracts</a><a href="/authors/">Abstract Submission</a><a href="/attendees/registration/">Attendees</a><a href="/program/">Program</a><a href="/exhibitors/">Exhibitors</a><a href="/conference/about/">Conference</a><a href="/contact/">Contact</a></div>
+ <div class="bc-footer-social"><span>in</span><span>𝕏</span><span>▶</span></div>
+ </div><div class="bc-footer-bottom"><span>© 2027 BIO-CHIP Conference. All Rights Reserved.</span><span>Chennai, India</span></div></footer>
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+const SUPABASE_URL = 'https://ehtowrvqkjymqggmmqjx.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_xKKs_CoegzhSnq0O94jhUA_XTyqFysa';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+
+// 
+
+// const $ = id => document.getElementById(id);
+// const state = { submissions: [], authors: new Map(), files: new Map(), busy: new Set() };
+// const labels = { submitted: "Submitted", under_review: "Under Review", accepted: "Accepted", rejected: "Rejected", revision_required: "Revision Required" };
+
+// function esc(v = "") { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+// function message(text = "", type = "") { $("message").innerHTML = text ? `<div class="notice ${type}">${esc(text)}</div>` : ""; }
+// function date(v) { return v ? new Date(v).toLocaleString() : "Not recorded"; }
+// function bytes(v) { if (v == null) return ""; const n = Number(v); return n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`; }
+
+// async function verifyAdmin() {
+//     const { data, error } = await supabase.auth.getSession();
+//     if (error) throw error;
+//     if (!data.session) { location.replace("/authors/login.html"); return false; }
+
+//     const { data: isAdmin, error: checkError } = await supabase.rpc("is_admin");
+//     if (checkError) throw checkError;
+
+//     if (isAdmin !== true) {
+//         $("submissionList").innerHTML = '<div class="empty">Access denied. This account is not authorised to use the admin dashboard.</div>';
+//         $("refreshBtn").disabled = $("exportBtn").disabled = true;
+//         return false;
+//     }
+
+//     return true;
+// }
+
+// async function load() {
+//     message();
+//     $("submissionList").innerHTML = '<div class="empty">Loading submissions…</div>';
+
+//     const { data: subs, error } = await supabase.from("submissions")
+//         .select("id,reference_no,author_id,title,category,abstract_text,keywords,status,submitted_at,created_at,reviewer_comments,reviewed_at,reviewed_by")
+//         .order("submitted_at", { ascending: false, nullsFirst: false })
+//         .order("created_at", { ascending: false });
+
+//     if (error) throw error;
+
+//     state.submissions = subs || [];
+//     state.authors.clear();
+//     state.files.clear();
+
+//     if (state.submissions.length) {
+//         const ids = state.submissions.map(s => s.id);
+
+//         const [ar, fr] = await Promise.all([
+//             supabase.from("co_authors")
+//                 .select("id,submission_id,full_name,email,affiliation,country,author_order,is_presenting_author")
+//                 .in("submission_id", ids)
+//                 .order("author_order"),
+
+//             supabase.from("submission_files")
+//                 .select("id,submission_id,storage_path,original_filename,file_size,mime_type,version,uploaded_at")
+//                 .in("submission_id", ids)
+//                 .order("version", { ascending: false })
+//         ]);
+
+//         if (ar.error) throw ar.error;
+//         if (fr.error) throw fr.error;
+
+//         (ar.data || []).forEach(a => {
+//             const list = state.authors.get(a.submission_id) || [];
+//             list.push(a);
+//             state.authors.set(a.submission_id, list);
+//         });
+
+//         const signed = await Promise.all((fr.data || []).map(async f => {
+//             const { data, error } = await supabase.storage
+//                 .from("abstract-pdfs")
+//                 .createSignedUrl(f.storage_path, 300);
+
+//             return { ...f, url: error ? null : data?.signedUrl || null };
+//         }));
+
+//         signed.forEach(f => {
+//             const list = state.files.get(f.submission_id) || [];
+//             list.push(f);
+//             state.files.set(f.submission_id, list);
+//         });
+//     }
+
+//     $("statTotal").textContent = state.submissions.length;
+//     $("statSubmitted").textContent = state.submissions.filter(s => s.status === "submitted").length;
+//     $("statReview").textContent = state.submissions.filter(s => s.status === "under_review").length;
+//     $("statDecision").textContent = state.submissions.filter(s => ["accepted", "rejected"].includes(s.status)).length;
+
+//     const old = $("categoryFilter").value;
+//     const cats = [...new Set(state.submissions.map(s => s.category).filter(Boolean))].sort();
+
+//     $("categoryFilter").innerHTML = '<option value="">All categories</option>' +
+//         cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+//     if (cats.includes(old)) $("categoryFilter").value = old;
+
+//     render();
+// }
+
+// function filtered() {
+//     const q = $("searchInput").value.trim().toLowerCase();
+//     const st = $("statusFilter").value;
+//     const cat = $("categoryFilter").value;
+
+//     return state.submissions.filter(s => {
+//         if (st && s.status !== st) return false;
+//         if (cat && s.category !== cat) return false;
+//         if (!q) return true;
+
+//         const authors = state.authors.get(s.id) || [];
+
+//         const hay = [
+//             s.reference_no, s.title, s.category, s.abstract_text, s.author_id,
+//             ...(s.keywords || []),
+//             ...authors.flatMap(a => [a.full_name, a.email, a.affiliation, a.country])
+//         ].join(" ").toLowerCase();
+
+//         return hay.includes(q);
+//     });
+// }
+
+// /* -------------------------------------------------------
+//    PDF DISPLAY
+//    Latest PDF is visible by default.
+//    Previous PDF versions are inside a collapsed details
+//    section and can be opened when required.
+// ------------------------------------------------------- */
+
+// function renderPdfSection(files) {
+//     if (!files.length) {
+//         return '<p class="meta">No PDF record found.</p>';
+//     }
+
+//     // Files are already ordered by version descending.
+//     const latest = files[0];
+//     const history = files.slice(1);
+
+//     const latestHtml = `
+//         <div class="latest-pdf">
+//             ${latest.url
+//             ? `<a href="${esc(latest.url)}" target="_blank" rel="noopener noreferrer">${esc(latest.original_filename)}</a>`
+//             : esc(latest.original_filename + " (link unavailable)")}
+
+//             <span class="meta">
+//                 · Latest version (v${esc(latest.version)})
+//                 ${latest.file_size ? `· ${esc(bytes(latest.file_size))}` : ""}
+//                 · Uploaded: ${esc(date(latest.uploaded_at))}
+//             </span>
+//         </div>
+//     `;
+
+//     if (!history.length) {
+//         return latestHtml;
+//     }
+
+//     const historyHtml = history.map(f => `
+//         <li>
+//             ${f.url
+//             ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.original_filename)}</a>`
+//             : esc(f.original_filename + " (link unavailable)")}
+
+//             <span class="meta">
+//                 · v${esc(f.version)}
+//                 ${f.file_size ? `· ${esc(bytes(f.file_size))}` : ""}
+//                 · Uploaded: ${esc(date(f.uploaded_at))}
+//             </span>
+//         </li>
+//     `).join("");
+
+//     return `
+//         ${latestHtml}
+
+//         <details class="pdf-history">
+//             <summary>
+//                 View PDF History (${history.length} previous ${history.length === 1 ? "version" : "versions"})
+//             </summary>
+
+//             <ul class="files pdf-history-list">
+//                 ${historyHtml}
+//             </ul>
+//         </details>
+//     `;
+// }
+
+// function render() {
+//     const rows = filtered();
+
+//     $("resultCount").textContent = `${rows.length} of ${state.submissions.length} submissions`;
+
+//     if (!rows.length) {
+//         $("submissionList").innerHTML = '<div class="empty">No submissions match the current search or filters.</div>';
+//         return;
+//     }
+
+//     $("submissionList").innerHTML = rows.map(s => {
+//         const authors = state.authors.get(s.id) || [];
+//         const files = state.files.get(s.id) || [];
+//         const keywords = s.keywords || [];
+
+//         const opts = Object.entries(labels).map(([v, l]) =>
+//             `<option value="${v}" ${s.status === v ? "selected" : ""}>${l}</option>`
+//         ).join("");
+
+//         return `<article class="card">
+//             <div class="head">
+//                 <div>
+//                     <div class="ref">${esc(s.reference_no || "Reference pending")}</div>
+//                     <h3>${esc(s.title)}</h3>
+//                     <div class="meta">Category: ${esc(s.category)} · Submitted: ${esc(date(s.submitted_at || s.created_at))}</div>
+//                     <div class="meta">Submitting account UUID: ${esc(s.author_id)}</div>
+//                 </div>
+//                 <span class="pill ${esc(s.status)}">${esc(labels[s.status] || s.status || "Unknown")}</span>
+//             </div>
+
+//             <div class="body">
+//                 <div>
+//                     <h4 class="section">Abstract</h4>
+//                     <div class="abstract">${esc(s.abstract_text)}</div>
+
+//                     <h4 class="section" style="margin-top:14px">Keywords</h4>
+//                     ${keywords.length
+//                 ? keywords.map(k => `<span class="keyword">${esc(k)}</span>`).join("")
+//                 : '<span class="meta">No keywords</span>'}
+//                 </div>
+
+//                 <div>
+//                     <h4 class="section">Authors</h4>
+
+//                     ${authors.length
+//                 ? `<ol class="authors">${authors.map(a => `
+//                             <li>
+//                                 <strong>${esc(a.full_name)}</strong>
+//                                 ${a.is_presenting_author ? '<span class="presenter">· PRESENTING AUTHOR</span>' : ""}
+//                                 ${a.email ? `<br><span class="meta">${esc(a.email)}</span>` : ""}
+//                                 ${a.affiliation ? `<br><span class="meta">${esc(a.affiliation)}</span>` : ""}
+//                                 ${a.country ? `<br><span class="meta">${esc(a.country)}</span>` : ""}
+//                             </li>
+//                         `).join("")}</ol>`
+//                 : '<p class="meta">No author records found.</p>'}
+
+//                     <h4 class="section" style="margin-top:14px">Submitted PDF</h4>
+
+//                     ${renderPdfSection(files)}
+//                 </div>
+//             </div>
+
+//             <div class="review">
+//                 <h4 class="section">Review decision and comments</h4>
+
+//                 <form class="review-form" data-id="${esc(s.id)}">
+//                     <div class="reviewgrid">
+//                         <div class="field">
+//                             <label>Status</label>
+//                             <select name="status" required>${opts}</select>
+//                         </div>
+
+//                         <div class="field">
+//                             <label>Reviewer comments</label>
+//                             <textarea name="comments" placeholder="Enter feedback for the author…">${esc(s.reviewer_comments || "")}</textarea>
+//                         </div>
+
+//                         <button class="primary" type="submit" ${state.busy.has(s.id) ? "disabled" : ""}>
+//                             ${state.busy.has(s.id) ? "Saving…" : "Save review"}
+//                         </button>
+//                     </div>
+//                 </form>
+
+//                 <div class="meta">
+//                     ${s.reviewed_at
+//                 ? `Last reviewed: ${esc(date(s.reviewed_at))} · Reviewer UUID: ${esc(s.reviewed_by || "Unavailable")}`
+//                 : "Not reviewed yet"}
+//                 </div>
+//             </div>
+//         </article>`;
+//     }).join("");
+// }
+
+// async function save(form) {
+//     const id = form.dataset.id;
+
+//     if (state.busy.has(id)) return;
+
+//     const status = form.elements.status.value;
+//     const comments = form.elements.comments.value.trim();
+
+//     state.busy.add(id);
+//     render();
+
+//     const { data, error } = await supabase.rpc("admin_update_submission", {
+//         p_submission_id: id,
+//         p_new_status: status,
+//         p_reviewer_comments: comments || null
+//     });
+
+//     state.busy.delete(id);
+
+//     if (error) {
+//         message("Review could not be saved: " + error.message, "error");
+//         render();
+//         return;
+//     }
+
+//     if (!data?.success) {
+//         message("Database did not confirm the review update.", "error");
+//         render();
+//         return;
+//     }
+
+//     await load();
+//     message(`Review saved. New status: ${labels[data.new_status] || data.new_status}.`, "success");
+// }
+
+// function csvCell(v) {
+//     return '"' + String(v ?? "").replace(/"/g, '""') + '"';
+// }
+
+// function exportCSV() {
+//     const header = [
+//         "Reference Number", "Title", "Category", "Status", "Submitted At",
+//         "Submitting Account UUID", "Authors", "Author Emails", "Keywords",
+//         "Abstract", "Reviewer Comments", "Reviewed At", "Reviewer UUID"
+//     ];
+
+//     const rows = state.submissions.map(s => {
+//         const a = state.authors.get(s.id) || [];
+
+//         return [
+//             s.reference_no, s.title, s.category, s.status,
+//             s.submitted_at || s.created_at, s.author_id,
+//             a.map(x => x.full_name).join("; "),
+//             a.map(x => x.email || "").filter(Boolean).join("; "),
+//             (s.keywords || []).join("; "),
+//             s.abstract_text, s.reviewer_comments, s.reviewed_at, s.reviewed_by
+//         ];
+//     });
+
+//     const csv = [header, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
+
+//     const url = URL.createObjectURL(
+//         new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" })
+//     );
+
+//     const link = document.createElement("a");
+//     link.href = url;
+//     link.download = "BIO-LOC-2027-submissions.csv";
+//     link.click();
+
+//     URL.revokeObjectURL(url);
+// }
+
+// async function signOut() {
+//     const { error } = await supabase.auth.signOut();
+
+//     if (error) {
+//         message(error.message, "error");
+//         return;
+//     }
+
+//     location.replace("/authors/login.html");
+// }
+
+// $("searchInput").addEventListener("input", render);
+// $("statusFilter").addEventListener("change", render);
+// $("categoryFilter").addEventListener("change", render);
+
+// $("submissionList").addEventListener("submit", e => {
+//     const form = e.target.closest(".review-form");
+
+//     if (form) {
+//         e.preventDefault();
+//         save(form);
+//     }
+// });
+
+// $("refreshBtn").addEventListener("click", async () => {
+//     try {
+//         await load();
+//         message("Submission list refreshed.", "success");
+//     } catch (e) {
+//         message(e.message, "error");
+//     }
+// });
+
+// $("exportBtn").addEventListener("click", exportCSV);
+// $("signOutBtn").addEventListener("click", signOut);
+
+// (async () => {
+//     try {
+//         if (await verifyAdmin()) await load();
+//     } catch (e) {
+//         message(e.message || "Dashboard initialisation failed.", "error");
+//         $("submissionList").innerHTML = '<div class="empty">Unable to load the admin dashboard. Check the error above.</div>';
+//     }
+// })();
+
+
+
+
+const $ = id => document.getElementById(id);
+const state = { submissions: [], authors: new Map(), files: new Map(), withdrawals: new Map(), busy: new Set() };
+const labels = { submitted: "Submitted", under_review: "Under Review", accepted: "Accepted", rejected: "Rejected", revision_required: "Revision Required", withdrawn: "Withdrawn" };
+
+function esc(v = "") { return String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function message(text = "", type = "") { $("message").innerHTML = text ? `<div class="notice ${type}">${esc(text)}</div>` : ""; }
+function date(v) { return v ? new Date(v).toLocaleString() : "Not recorded"; }
+function bytes(v) { if (v == null) return ""; const n = Number(v); return n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`; }
+
+async function verifyAdmin() {
+    const { data, error } = await supabase.auth.getSession();
+    if (error) throw error;
+    if (!data.session) { location.replace("/authors/login.html"); return false; }
+
+    const { data: isAdmin, error: checkError } = await supabase.rpc("is_admin");
+    if (checkError) throw checkError;
+
+    if (isAdmin !== true) {
+        $("submissionList").innerHTML = '<div class="empty">Access denied. This account is not authorised to use the admin dashboard.</div>';
+        $("refreshBtn").disabled = $("exportBtn").disabled = true;
+        return false;
+    }
+
+    return true;
+}
+
+async function load() {
+    message();
+    $("submissionList").innerHTML = '<div class="empty">Loading submissions…</div>';
+
+    const { data: subs, error } = await supabase.from("submissions")
+        .select("id,reference_no,author_id,title,category,abstract_text,keywords,status,submitted_at,created_at,reviewer_comments,reviewed_at,reviewed_by")
+        .order("submitted_at", { ascending: false, nullsFirst: false })
+        .order("created_at", { ascending: false });
+
+    if (error) throw error;
+
+    state.submissions = subs || [];
+    state.authors.clear();
+    state.files.clear();
+    state.withdrawals.clear();
+
+    if (state.submissions.length) {
+        const ids = state.submissions.map(s => s.id);
+        const withdrawnIds = state.submissions.filter(s => s.status === "withdrawn").map(s => s.id);
+
+        const requests = [
+            supabase.from("co_authors")
+                .select("id,submission_id,full_name,email,affiliation,country,author_order,is_presenting_author")
+                .in("submission_id", ids)
+                .order("author_order"),
+
+            supabase.from("submission_files")
+                .select("id,submission_id,storage_path,original_filename,file_size,mime_type,version,uploaded_at")
+                .in("submission_id", ids)
+                .order("version", { ascending: false })
+        ];
+
+        // Fetch withdrawal audit details only for withdrawn submissions.
+        if (withdrawnIds.length) {
+            requests.push(
+                supabase.from("submission_history")
+                    .select("submission_id,action,old_status,new_status,details,performed_by,created_at")
+                    .in("submission_id", withdrawnIds)
+                    .eq("action", "author_withdrew")
+                    .order("created_at", { ascending: false })
+            );
+        }
+
+        const results = await Promise.all(requests);
+        const [ar, fr, ...historyResults] = results;
+        const hr = historyResults[0] || null;
+
+        if (ar.error) throw ar.error;
+        if (fr.error) throw fr.error;
+        if (hr?.error) throw new Error("Unable to load withdrawal history. Check the admin SELECT policy on submission_history: " + hr.error.message);
+
+        (ar.data || []).forEach(a => {
+            const list = state.authors.get(a.submission_id) || [];
+            list.push(a);
+            state.authors.set(a.submission_id, list);
+        });
+
+        const signed = await Promise.all((fr.data || []).map(async f => {
+            const { data, error } = await supabase.storage
+                .from("abstract-pdfs")
+                .createSignedUrl(f.storage_path, 300);
+
+            return { ...f, url: error ? null : data?.signedUrl || null };
+        }));
+
+        signed.forEach(f => {
+            const list = state.files.get(f.submission_id) || [];
+            list.push(f);
+            state.files.set(f.submission_id, list);
+        });
+
+        (hr?.data || []).forEach(h => {
+            // Query is newest-first; retain the latest withdrawal event per submission.
+            if (!state.withdrawals.has(h.submission_id)) {
+                state.withdrawals.set(h.submission_id, h);
+            }
+        });
+    }
+
+    // Ensure withdrawn submissions can be filtered even if the HTML did not
+    // originally include this status option.
+    const statusFilter = $("statusFilter");
+    if (statusFilter && ![...statusFilter.options].some(o => o.value === "withdrawn")) {
+        statusFilter.add(new Option("Withdrawn", "withdrawn"));
+    }
+
+    $("statTotal").textContent = state.submissions.length;
+    $("statSubmitted").textContent = state.submissions.filter(s => s.status === "submitted").length;
+    $("statReview").textContent = state.submissions.filter(s => s.status === "under_review").length;
+    $("statDecision").textContent = state.submissions.filter(s => ["accepted", "rejected"].includes(s.status)).length;
+
+    const old = $("categoryFilter").value;
+    const cats = [...new Set(state.submissions.map(s => s.category).filter(Boolean))].sort();
+
+    $("categoryFilter").innerHTML = '<option value="">All categories</option>' +
+        cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+    if (cats.includes(old)) $("categoryFilter").value = old;
+
+    render();
+}
+
+function filtered() {
+    const q = $("searchInput").value.trim().toLowerCase();
+    const st = $("statusFilter").value;
+    const cat = $("categoryFilter").value;
+
+    return state.submissions.filter(s => {
+        if (st && s.status !== st) return false;
+        if (cat && s.category !== cat) return false;
+        if (!q) return true;
+
+        const authors = state.authors.get(s.id) || [];
+        const withdrawal = state.withdrawals.get(s.id);
+
+        const hay = [
+            s.reference_no, s.title, s.category, s.abstract_text, s.author_id,
+            withdrawal?.details?.reason,
+            ...(s.keywords || []),
+            ...authors.flatMap(a => [a.full_name, a.email, a.affiliation, a.country])
+        ].join(" ").toLowerCase();
+
+        return hay.includes(q);
+    });
+}
+
+/* -------------------------------------------------------
+   PDF DISPLAY
+   Latest PDF is visible by default.
+   Previous PDF versions are inside a collapsed details
+   section and can be opened when required.
+------------------------------------------------------- */
+
+function renderPdfSection(files) {
+    if (!files.length) {
+        return '<p class="meta">No PDF record found.</p>';
+    }
+
+    // Files are already ordered by version descending.
+    const latest = files[0];
+    const history = files.slice(1);
+
+    const latestHtml = `
+        <div class="latest-pdf">
+            ${latest.url
+            ? `<a href="${esc(latest.url)}" target="_blank" rel="noopener noreferrer">${esc(latest.original_filename)}</a>`
+            : esc(latest.original_filename + " (link unavailable)")}
+
+            <span class="meta">
+                · Latest version (v${esc(latest.version)})
+                ${latest.file_size ? `· ${esc(bytes(latest.file_size))}` : ""}
+                · Uploaded: ${esc(date(latest.uploaded_at))}
+            </span>
+        </div>
+    `;
+
+    if (!history.length) {
+        return latestHtml;
+    }
+
+    const historyHtml = history.map(f => `
+        <li>
+            ${f.url
+            ? `<a href="${esc(f.url)}" target="_blank" rel="noopener noreferrer">${esc(f.original_filename)}</a>`
+            : esc(f.original_filename + " (link unavailable)")}
+
+            <span class="meta">
+                · v${esc(f.version)}
+                ${f.file_size ? `· ${esc(bytes(f.file_size))}` : ""}
+                · Uploaded: ${esc(date(f.uploaded_at))}
+            </span>
+        </li>
+    `).join("");
+
+    return `
+        ${latestHtml}
+
+        <details class="pdf-history">
+            <summary>
+                View PDF History (${history.length} previous ${history.length === 1 ? "version" : "versions"})
+            </summary>
+
+            <ul class="files pdf-history-list">
+                ${historyHtml}
+            </ul>
+        </details>
+    `;
+}
+
+function render() {
+    const rows = filtered();
+
+    $("resultCount").textContent = `${rows.length} of ${state.submissions.length} submissions`;
+
+    if (!rows.length) {
+        $("submissionList").innerHTML = '<div class="empty">No submissions match the current search or filters.</div>';
+        return;
+    }
+
+    $("submissionList").innerHTML = rows.map(s => {
+        const authors = state.authors.get(s.id) || [];
+        const files = state.files.get(s.id) || [];
+        const keywords = s.keywords || [];
+        const withdrawal = state.withdrawals.get(s.id);
+
+        const opts = Object.entries(labels)
+            .filter(([v]) => v !== "withdrawn")
+            .map(([v, l]) =>
+                `<option value="${v}" ${s.status === v ? "selected" : ""}>${l}</option>`
+            ).join("");
+
+        const withdrawalHtml = s.status === "withdrawn"
+            ? `<div class="notice" style="margin-bottom:12px;">
+                    <strong>Abstract withdrawn by author</strong>
+                    ${withdrawal
+                ? `<div style="margin-top:6px;"><strong>Reason:</strong> ${esc(withdrawal.details?.reason || "No reason recorded")}</div>
+                           <div class="meta" style="margin-top:4px;">Withdrawn on: ${esc(date(withdrawal.created_at))}</div>
+                           <div class="meta">Author account UUID: ${esc(withdrawal.performed_by || s.author_id || "Unavailable")}</div>`
+                : `<div class="meta" style="margin-top:6px;">Withdrawal history record is not available.</div>`}
+                    <div class="meta" style="margin-top:6px;">Review actions are disabled for withdrawn submissions.</div>
+                </div>`
+            : "";
+
+        const reviewFormHtml = s.status === "withdrawn"
+            ? ""
+            : `<form class="review-form" data-id="${esc(s.id)}">
+                    <div class="reviewgrid">
+                        <div class="field">
+                            <label>Status</label>
+                            <select name="status" required>${opts}</select>
+                        </div>
+
+                        <div class="field">
+                            <label>Reviewer comments</label>
+                            <textarea name="comments" placeholder="Enter feedback for the author…">${esc(s.reviewer_comments || "")}</textarea>
+                        </div>
+
+                        <button class="primary" type="submit" ${state.busy.has(s.id) ? "disabled" : ""}>
+                            ${state.busy.has(s.id) ? "Saving…" : "Save review"}
+                        </button>
+                    </div>
+                </form>`;
+
+        return `<article class="card">
+            <div class="head">
+                <div>
+                    <div class="ref">${esc(s.reference_no || "Reference pending")}</div>
+                    <h3>${esc(s.title)}</h3>
+                    <div class="meta">Category: ${esc(s.category)} · Submitted: ${esc(date(s.submitted_at || s.created_at))}</div>
+                    <div class="meta">Submitting account UUID: ${esc(s.author_id)}</div>
+                </div>
+                <span class="pill ${esc(s.status)}">${esc(labels[s.status] || s.status || "Unknown")}</span>
+            </div>
+
+            <div class="body">
+                <div>
+                    <h4 class="section">Abstract</h4>
+                    <div class="abstract">${esc(s.abstract_text)}</div>
+
+                    <h4 class="section" style="margin-top:14px">Keywords</h4>
+                    ${keywords.length
+                ? keywords.map(k => `<span class="keyword">${esc(k)}</span>`).join("")
+                : '<span class="meta">No keywords</span>'}
+                </div>
+
+                <div>
+                    <h4 class="section">Authors</h4>
+
+                    ${authors.length
+                ? `<ol class="authors">${authors.map(a => `
+                            <li>
+                                <strong>${esc(a.full_name)}</strong>
+                                ${a.is_presenting_author ? '<span class="presenter">· PRESENTING AUTHOR</span>' : ""}
+                                ${a.email ? `<br><span class="meta">${esc(a.email)}</span>` : ""}
+                                ${a.affiliation ? `<br><span class="meta">${esc(a.affiliation)}</span>` : ""}
+                                ${a.country ? `<br><span class="meta">${esc(a.country)}</span>` : ""}
+                            </li>
+                        `).join("")}</ol>`
+                : '<p class="meta">No author records found.</p>'}
+
+                    <h4 class="section" style="margin-top:14px">Submitted PDF</h4>
+
+                    ${renderPdfSection(files)}
+                </div>
+            </div>
+
+            <div class="review">
+                <h4 class="section">Review decision and comments</h4>
+                ${withdrawalHtml}
+                ${reviewFormHtml}
+
+                <div class="meta">
+                    ${s.reviewed_at
+                ? `Last reviewed: ${esc(date(s.reviewed_at))} · Reviewer UUID: ${esc(s.reviewed_by || "Unavailable")}`
+                : "Not reviewed yet"}
+                </div>
+            </div>
+        </article>`;
+    }).join("");
+}
+
+async function save(form) {
+    const id = form.dataset.id;
+
+    if (state.busy.has(id)) return;
+    const currentSubmission = state.submissions.find(s => s.id === id);
+    if (currentSubmission?.status === "withdrawn") {
+        message("Withdrawn submissions cannot be changed through the review form.", "error");
+        return;
+    }
+
+    const status = form.elements.status.value;
+    const comments = form.elements.comments.value.trim();
+
+    state.busy.add(id);
+    render();
+
+    const { data, error } = await supabase.rpc("admin_update_submission", {
+        p_submission_id: id,
+        p_new_status: status,
+        p_reviewer_comments: comments || null
+    });
+
+    state.busy.delete(id);
+
+    if (error) {
+        message("Review could not be saved: " + error.message, "error");
+        render();
+        return;
+    }
+
+    if (!data?.success) {
+        message("Database did not confirm the review update.", "error");
+        render();
+        return;
+    }
+
+    await load();
+    message(`Review saved. New status: ${labels[data.new_status] || data.new_status}.`, "success");
+}
+
+function csvCell(v) {
+    return '"' + String(v ?? "").replace(/"/g, '""') + '"';
+}
+
+function exportCSV() {
+    const header = [
+        "Reference Number", "Title", "Category", "Status", "Submitted At",
+        "Submitting Account UUID", "Authors", "Author Emails", "Keywords",
+        "Abstract", "Reviewer Comments", "Reviewed At", "Reviewer UUID",
+        "Withdrawal Reason", "Withdrawn At", "Withdrawal Performed By"
+    ];
+
+    const rows = state.submissions.map(s => {
+        const a = state.authors.get(s.id) || [];
+        const withdrawal = state.withdrawals.get(s.id);
+
+        return [
+            s.reference_no, s.title, s.category, s.status,
+            s.submitted_at || s.created_at, s.author_id,
+            a.map(x => x.full_name).join("; "),
+            a.map(x => x.email || "").filter(Boolean).join("; "),
+            (s.keywords || []).join("; "),
+            s.abstract_text, s.reviewer_comments, s.reviewed_at, s.reviewed_by,
+            withdrawal?.details?.reason || "",
+            withdrawal?.created_at || "",
+            withdrawal?.performed_by || ""
+        ];
+    });
+
+    const csv = [header, ...rows].map(r => r.map(csvCell).join(",")).join("\r\n");
+
+    const url = URL.createObjectURL(
+        new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" })
+    );
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "BIO-LOC-2027-submissions.csv";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+async function signOut() {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+        message(error.message, "error");
+        return;
+    }
+
+    location.replace("/authors/login.html");
+}
+
+$("searchInput").addEventListener("input", render);
+$("statusFilter").addEventListener("change", render);
+$("categoryFilter").addEventListener("change", render);
+
+$("submissionList").addEventListener("submit", e => {
+    const form = e.target.closest(".review-form");
+
+    if (form) {
+        e.preventDefault();
+        save(form);
+    }
+});
+
+$("refreshBtn").addEventListener("click", async () => {
+    try {
+        await load();
+        message("Submission list refreshed.", "success");
+    } catch (e) {
+        message(e.message, "error");
+    }
+});
+
+$("exportBtn").addEventListener("click", exportCSV);
+$("signOutBtn").addEventListener("click", signOut);
+
+(async () => {
+    try {
+        if (await verifyAdmin()) await load();
+    } catch (e) {
+        message(e.message || "Dashboard initialisation failed.", "error");
+        $("submissionList").innerHTML = '<div class="empty">Unable to load the admin dashboard. Check the error above.</div>';
+    }
+})();
+
+</script><script>
+
+/* Header interactions from the supplied BIO-CHIP website header */
+const btn = document.getElementById('hamburgerBtn');
+const drawer = document.getElementById('mobileNav');
+if(btn && drawer){
+  btn.addEventListener('click',function(){
+    const isOpen=drawer.classList.toggle('open');
+    btn.classList.toggle('open',isOpen);
+    document.body.style.overflow=isOpen?'hidden':'';
+  });
+  drawer.querySelectorAll('a').forEach(link=>link.addEventListener('click',function(){
+    drawer.classList.remove('open');btn.classList.remove('open');document.body.style.overflow='';
+  }));
+}
+function toggleSection(header){
+  const section=header.parentElement;
+  const wasOpen=section.classList.contains('open');
+  document.querySelectorAll('.mobile-section.open').forEach(s=>s.classList.remove('open'));
+  if(!wasOpen)section.classList.add('open');
+}
+function toggleDropdown(trigger){
+  const menu=trigger.nextElementSibling;
+  const isOpen=menu.classList.contains('open');
+  document.querySelectorAll('.dropdown-menu.open').forEach(m=>m.classList.remove('open'));
+  if(!isOpen)menu.classList.add('open');
+}
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.dropdown'))document.querySelectorAll('.dropdown-menu.open').forEach(m=>m.classList.remove('open'));
+});
+document.querySelectorAll('.dropdown-menu a').forEach(a=>a.addEventListener('click',()=>{
+  document.querySelectorAll('.dropdown-menu.open').forEach(m=>m.classList.remove('open'));
+}));
+
+</script>
+</body></html>
