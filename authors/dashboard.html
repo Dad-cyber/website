@@ -533,6 +533,32 @@ button:disabled{opacity:.55;cursor:not-allowed}
 }
 
 
+/* Exact final navigation typography overrides from the homepage index.html */
+.nav a,.dropdown-trigger{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(13px,1vw,16px)!important;
+  font-weight:600!important;
+  line-height:normal;
+  padding:8px clamp(8px,.9vw,14px)!important;
+  white-space:nowrap;
+}
+.register{
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-size:clamp(12px,.95vw,15px)!important;
+  padding:9px clamp(11px,1vw,16px)!important;
+  white-space:nowrap;
+}
+@media (min-width:901px) and (max-width:1199px){
+  .nav a,.dropdown-trigger{font-size:clamp(12px,1.15vw,14px)!important;padding:7px clamp(6px,.7vw,10px)!important}
+  .register{font-size:12px!important;padding:8px 10px!important}
+}
+@media (min-width:701px) and (max-width:900px){
+  .nav{gap:0}
+  .nav a,.dropdown-trigger{font-size:11px!important;padding:6px 4px!important}
+  .register{font-size:10px!important;padding:7px 8px!important}
+}
+@media (max-width:700px){.nav{display:none!important}.hamburger{display:flex!important}}
+
 </style></head><body>
 
 <header class="header">
