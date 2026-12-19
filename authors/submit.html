@@ -1,0 +1,177 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Submit Abstract | BIO-LOC 2027</title>
+    <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/site-shell.css">
+</head>
+
+<body>
+<div class="bc-header">
+  <div class="bc-logo-area"><div class="bc-logo-circle">BIO-CHIP</div><div class="bc-logo-text">BIO CHIP <span>2027</span></div></div>
+  <div class="bc-divider"></div><div class="bc-event"><strong>International Conference Cum Workshop on Microsystems &amp; Bio-chip</strong></div>
+  <div class="bc-divider"></div><div class="bc-event"><span>📍 Chennai, India</span><span>📅 27–28 August 2027</span></div>
+  <nav class="bc-nav" aria-label="Main navigation">
+    <a href="/">Home</a>
+    <div class="bc-dropdown"><button class="bc-drop-trigger" type="button">Authors ▾</button><div class="bc-drop-menu"><a href="/authors/Abstract%20categories/">Call for Abstracts</a><a href="/authors/">Abstract Submission</a><a href="/authors/Submission%20guidelines/">Submission Guidelines</a><a href="/authors/Important%20dates/">Important Dates</a></div></div>
+    <div class="bc-dropdown"><button class="bc-drop-trigger" type="button">Attendees ▾</button><div class="bc-drop-menu"><a href="/attendees/registration/">Registration</a><a href="/attendees/accommodation/">Accommodation</a><a href="/attendees/travel/">Travel Information</a><a href="/attendees/visa/">Visa Information</a></div></div>
+    <div class="bc-dropdown"><button class="bc-drop-trigger" type="button">Program ▾</button><div class="bc-drop-menu"><a href="/program/">Program Overview</a><a href="/program/">Plenary Sessions</a><a href="/program/">Technical Sessions</a><a href="/program/">Poster Sessions</a></div></div>
+    <div class="bc-dropdown"><button class="bc-drop-trigger" type="button">Exhibitors ▾</button><div class="bc-drop-menu"><a href="/exhibitors/">Exhibition</a><a href="/exhibitors/">Sponsors</a><a href="/exhibitors/">Sponsorship</a></div></div>
+    <div class="bc-dropdown"><button class="bc-drop-trigger" type="button">Conference ▾</button><div class="bc-drop-menu"><a href="/conference/about/">About</a><a href="/conference/committee/">Organizing Committee</a><a href="/conference/venue/">Venue</a></div></div>
+    <a href="/contact/">Contact</a><a href="/attendees/registration/" class="bc-register">Register</a>
+  </nav>
+  <button class="bc-hamburger" id="bcHamburger" aria-label="Open menu" type="button"><span></span><span></span><span></span></button>
+</div>
+<div class="bc-mobile-nav" id="bcMobileNav"><div class="bc-mobile-inner">
+<a href="/">Home</a>
+<div class="bc-mobile-group"><div class="bc-mobile-heading">Authors ▾</div><div class="bc-mobile-sub"><a href="/authors/Abstract%20categories/">Call for Abstracts</a><a href="/authors/">Abstract Submission</a><a href="/authors/Submission%20guidelines/">Submission Guidelines</a><a href="/authors/Important%20dates/">Important Dates</a><a href="/authors/register.html">Author Account</a><a href="/authors/login.html">Author Sign In</a></div></div>
+<div class="bc-mobile-group"><div class="bc-mobile-heading">Attendees ▾</div><div class="bc-mobile-sub"><a href="/attendees/registration/">Registration</a><a href="/attendees/accommodation/">Accommodation</a><a href="/attendees/travel/">Travel Information</a><a href="/attendees/visa/">Visa Information</a></div></div>
+<div class="bc-mobile-group"><div class="bc-mobile-heading">Program ▾</div><div class="bc-mobile-sub"><a href="/program/">Program Overview</a><a href="/program/">Plenary Sessions</a><a href="/program/">Technical Sessions</a><a href="/program/">Poster Sessions</a></div></div>
+<div class="bc-mobile-group"><div class="bc-mobile-heading">Exhibitors ▾</div><div class="bc-mobile-sub"><a href="/exhibitors/">Exhibition</a><a href="/exhibitors/">Sponsors</a><a href="/exhibitors/">Sponsorship</a></div></div>
+<div class="bc-mobile-group"><div class="bc-mobile-heading">Conference ▾</div><div class="bc-mobile-sub"><a href="/conference/about/">About</a><a href="/conference/committee/">Organizing Committee</a><a href="/conference/venue/">Venue</a></div></div>
+<a href="/contact/">Contact</a><a class="bc-mobile-register" href="/attendees/registration/">Register Now →</a>
+</div></div>
+
+
+
+<main class="page-wrap">
+
+    <section class="panel wide">
+
+        <a href="dashboard.html">← Back to dashboard</a>
+
+        <p class="eyebrow">ABSTRACT SUBMISSION</p>
+        <h1>Submit your abstract</h1>
+
+        <form id="submissionForm">
+
+            <!-- PRESENTING AUTHOR -->
+            <h2>Presenting author</h2>
+
+            <label for="presenterName">Full name</label>
+            <input
+                type="text"
+                id="presenterName"
+                required
+            >
+
+            <label for="presenterEmail">Email</label>
+            <input
+                type="email"
+                id="presenterEmail"
+                readonly
+            >
+
+            <label for="presenterAffiliation">Affiliation</label>
+            <input
+                type="text"
+                id="presenterAffiliation"
+            >
+
+            <label for="presenterCountry">Country</label>
+            <input
+                type="text"
+                id="presenterCountry"
+            >
+
+            <hr>
+
+            <!-- CO-AUTHORS -->
+            <h2>Co-authors</h2>
+
+            <button
+                type="button"
+                id="addCoauthor"
+                class="button secondary"
+            >
+                Add co-author
+            </button>
+
+            <div id="coauthors"></div>
+
+            <hr>
+
+            <!-- ABSTRACT DETAILS -->
+            <h2>Abstract details</h2>
+
+            <label for="title">Abstract title</label>
+            <input
+                type="text"
+                id="title"
+                maxlength="300"
+                required
+            >
+
+            <!-- MAIN CATEGORY -->
+            <label for="category">Conference track / category</label>
+
+            <select id="category" required>
+                <option value="">Select a category</option>
+            </select>
+
+            <!-- SUBCATEGORY -->
+            <label for="subcategory">Topic / subcategory</label>
+
+            <select id="subcategory" required disabled>
+                <option value="">Select a category first</option>
+            </select>
+
+            <label for="abstractText">
+                Abstract text (50–10,000 characters)
+            </label>
+
+            <textarea
+                id="abstractText"
+                minlength="50"
+                maxlength="10000"
+                rows="9"
+                required
+            ></textarea>
+
+            <label for="keywords">
+                Keywords (comma-separated, 1–10)
+            </label>
+
+            <input
+                type="text"
+                id="keywords"
+                required
+            >
+
+            <!-- PDF UPLOAD -->
+            <label for="pdf">Abstract PDF (max 10 MB)</label>
+
+            <input
+                type="file"
+                id="pdf"
+                accept=".pdf,application/pdf"
+                required
+            >
+
+            <!-- SUBMIT -->
+            <button
+                id="submitButton"
+                class="button"
+                type="submit"
+            >
+                Submit abstract
+            </button>
+
+        </form>
+
+        <p id="message" class="message"></p>
+
+    </section>
+
+</main>
+
+<script type="module" src="js/submit.js"></script>
+
+<footer class="bc-footer"><div class="bc-footer-main"><div class="bc-footer-brand"><div class="bc-footer-circle">BIO-CHIP</div><div><strong>BIO-CHIP 2027</strong><p>International Conference Cum Workshop on Microsystems &amp; Bio-Chip</p></div></div><div class="bc-footer-links"><a href="/">Home</a><a href="/authors/Abstract%20categories/">Call for Abstracts</a><a href="/authors/">Abstract Submission</a><a href="/attendees/registration/">Attendees</a><a href="/program/">Program</a><a href="/exhibitors/">Exhibitors</a><a href="/conference/about/">Conference</a><a href="/contact/">Contact</a></div><div class="bc-footer-social"><span>in</span><span>𝕏</span><span>▶</span></div></div><div class="bc-footer-bottom"><span>© 2027 BIO-CHIP Conference. All Rights Reserved.</span><span>Chennai, India</span></div></footer>
+<script>
+(()=>{const b=document.getElementById('bcHamburger'),d=document.getElementById('bcMobileNav');if(!b||!d)return;b.addEventListener('click',()=>{const o=d.classList.toggle('open');b.classList.toggle('open',o);document.body.style.overflow=o?'hidden':''});d.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');b.classList.remove('open');document.body.style.overflow=''}));d.querySelectorAll('.bc-mobile-heading').forEach(h=>h.addEventListener('click',()=>{const g=h.parentElement,was=g.classList.contains('open');d.querySelectorAll('.bc-mobile-group.open').forEach(x=>x.classList.remove('open'));if(!was)g.classList.add('open')}));document.querySelectorAll('.bc-drop-trigger').forEach(t=>t.addEventListener('click',e=>{e.stopPropagation();const m=t.nextElementSibling,was=m.classList.contains('open');document.querySelectorAll('.bc-drop-menu.open').forEach(x=>x.classList.remove('open'));if(!was)m.classList.add('open')}));document.addEventListener('click',e=>{if(!e.target.closest('.bc-dropdown'))document.querySelectorAll('.bc-drop-menu.open').forEach(x=>x.classList.remove('open'))});})();
+</script>
+</body>
+</html>
