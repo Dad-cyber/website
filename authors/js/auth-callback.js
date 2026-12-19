@@ -1,2 +1,0 @@
-import {supabase} from './supabase-config.js';
-const msg=document.getElementById('message');try{const {data,error}=await supabase.auth.getSession();if(error)throw error;if(data.session){msg.textContent='Email verified. Opening dashboard…';msg.className='message success';location.replace('dashboard.html')}else{msg.textContent='Verification link processed. If you are not signed in, go to Sign in and log in with your verified account.'}}catch(e){msg.textContent=e.message;msg.className='message error'}
