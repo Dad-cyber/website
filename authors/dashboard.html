@@ -712,6 +712,38 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <p id="authorInfo">Loading author information...</p>
     </header>
 
+    <!-- Account email settings -->
+    <section class="panel wide" id="accountEmailSettings" aria-labelledby="accountEmailHeading">
+      <h2 id="accountEmailHeading">Account Settings</h2>
+      <p class="submission-meta">Change the email address associated with your BIO-LOC author account.</p>
+
+      <form id="emailChangeForm" novalidate>
+        <label for="newAccountEmail">New email address</label>
+        <input
+          id="newAccountEmail"
+          name="newAccountEmail"
+          type="email"
+          maxlength="254"
+          autocomplete="email"
+          placeholder="Enter your new email address"
+          required
+        >
+
+        <div class="dashboard-actions">
+          <button id="changeEmailBtn" class="primary-action" type="submit">Request Email Change</button>
+          <button id="resendEmailBtn" class="secondary-action" type="button">Resend Confirmation</button>
+        </div>
+      </form>
+
+      <p id="emailChangeMessage" class="message" role="status" aria-live="polite"></p>
+      <p class="submission-meta">
+        Your current email remains active until verification is completed.
+        If Secure email change is enabled in Supabase, you must approve the change
+        using the confirmation messages sent to both your current and new email addresses.
+        To resend, enter the same new email address and select Resend Confirmation.
+      </p>
+    </section>
+
     <div class="dashboard-actions">
       <a href="/authors/submit.html" class="primary-action">Submit New Abstract</a>
 
@@ -4117,6 +4149,133 @@ if (logoutBtn) {
     });
 }
 
+
+/* =========================================================
+   ACCOUNT EMAIL CHANGE AND RESEND CONFIRMATION
+========================================================= */
+
+const emailChangeForm = document.getElementById("emailChangeForm");
+const newAccountEmailInput = document.getElementById("newAccountEmail");
+const changeEmailBtn = document.getElementById("changeEmailBtn");
+const resendEmailBtn = document.getElementById("resendEmailBtn");
+const emailChangeMessage = document.getElementById("emailChangeMessage");
+
+const emailChangeRedirectTo =
+    `${window.location.origin}/authors/email-change-confirmed.html`;
+
+function showEmailChangeMessage(message, isError = false) {
+    if (!emailChangeMessage) return;
+    emailChangeMessage.textContent = message;
+    emailChangeMessage.className = isError ? "message error" : "message success";
+}
+
+function validateNewAccountEmail() {
+    const value = newAccountEmailInput?.value.trim() || "";
+    if (!value) {
+        showEmailChangeMessage("Enter the new email address first.", true);
+        newAccountEmailInput?.focus();
+        return null;
+    }
+
+    if (!newAccountEmailInput.checkValidity()) {
+        showEmailChangeMessage("Enter a valid email address.", true);
+        newAccountEmailInput.focus();
+        return null;
+    }
+
+    return value;
+}
+
+if (emailChangeForm && newAccountEmailInput && changeEmailBtn && resendEmailBtn) {
+    emailChangeForm.addEventListener("submit", async event => {
+        event.preventDefault();
+
+        const newEmail = validateNewAccountEmail();
+        if (!newEmail) return;
+
+        const originalText = changeEmailBtn.textContent;
+        changeEmailBtn.disabled = true;
+        resendEmailBtn.disabled = true;
+        changeEmailBtn.textContent = "Submitting request...";
+        showEmailChangeMessage("");
+
+        try {
+            const { data: userData, error: userError } = await supabase.auth.getUser();
+            if (userError) throw userError;
+
+            const currentEmail = userData.user?.email || "";
+            if (!currentEmail) {
+                throw new Error("Your login session could not be verified. Please sign in again.");
+            }
+
+            if (newEmail.toLowerCase() === currentEmail.toLowerCase()) {
+                throw new Error("The new email address is the same as your current email address.");
+            }
+
+            const { error } = await supabase.auth.updateUser(
+                { email: newEmail },
+                { emailRedirectTo: emailChangeRedirectTo }
+            );
+
+            if (error) throw error;
+
+            showEmailChangeMessage(
+                "Email-change request submitted. Check your current and new email inboxes for Supabase confirmation messages. Your account email will change only after the required verification is completed."
+            );
+        } catch (error) {
+            console.error("Email change request error:", error);
+            showEmailChangeMessage(
+                error?.message || "Unable to submit the email-change request. Please try again.",
+                true
+            );
+        } finally {
+            changeEmailBtn.disabled = false;
+            resendEmailBtn.disabled = false;
+            changeEmailBtn.textContent = originalText;
+        }
+    });
+
+    resendEmailBtn.addEventListener("click", async () => {
+        const newEmail = validateNewAccountEmail();
+        if (!newEmail) return;
+
+        const originalText = resendEmailBtn.textContent;
+        resendEmailBtn.disabled = true;
+        changeEmailBtn.disabled = true;
+        resendEmailBtn.textContent = "Sending...";
+        showEmailChangeMessage("");
+
+        try {
+            const { data: userData, error: userError } = await supabase.auth.getUser();
+            if (userError) throw userError;
+            if (!userData.user) {
+                throw new Error("Your login session could not be verified. Please sign in again.");
+            }
+
+            const { error } = await supabase.auth.resend({
+                type: "email_change",
+                email: newEmail,
+                options: { emailRedirectTo: emailChangeRedirectTo }
+            });
+
+            if (error) throw error;
+
+            showEmailChangeMessage(
+                "A resend request was accepted. Check the new email inbox, and also check the current email inbox if Secure email change is enabled."
+            );
+        } catch (error) {
+            console.error("Resend email-change confirmation error:", error);
+            showEmailChangeMessage(
+                error?.message || "Unable to resend the confirmation email. Check that this address matches your pending email-change request.",
+                true
+            );
+        } finally {
+            resendEmailBtn.disabled = false;
+            changeEmailBtn.disabled = false;
+            resendEmailBtn.textContent = originalText;
+        }
+    });
+}
 
 /* =========================================================
    25. INITIALIZE DASHBOARD
