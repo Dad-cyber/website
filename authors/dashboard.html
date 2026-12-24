@@ -1440,39 +1440,7 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{per
 //         authorInfo.textContent =
 //             `Welcome, ${authorName} | ${user.email}`;
 
-//         const { data: profile, error: profileError } = await supabase
-            .from("profiles")
-            .select("reference_no")
-            .eq("id", user.id)
-            .single();
-
-        if (profileError || !profile?.reference_no) {
-            console.error("Author reference lookup error:", profileError);
-            showDashboardMessage("Your registration reference number could not be loaded. Please contact the conference administrator.", true);
-            return;
-        }
-
-        const authorReferenceNumber = profile.reference_no;
-        const referenceNumberElement = document.getElementById("authorReferenceNumber");
-        const referenceFilenameElement = document.getElementById("authorReferenceFilename");
-        const copyReferenceButton = document.getElementById("copyAuthorReferenceBtn");
-
-        if (referenceNumberElement) referenceNumberElement.textContent = authorReferenceNumber;
-        if (referenceFilenameElement) referenceFilenameElement.textContent = authorReferenceNumber + ".pdf";
-        if (copyReferenceButton) {
-            copyReferenceButton.disabled = false;
-            copyReferenceButton.onclick = async () => {
-                try {
-                    await navigator.clipboard.writeText(authorReferenceNumber);
-                    copyReferenceButton.textContent = "Copied";
-                    setTimeout(() => copyReferenceButton.textContent = "Copy reference", 1800);
-                } catch (copyError) {
-                    alert("Copy failed. Please copy this reference manually: " + authorReferenceNumber);
-                }
-            };
-        }
-
-        const { data: submissions, error } = await supabase
+//         const { data: submissions, error } = await supabase
 //             .from("submissions")
 //             .select(`
 //                 id,
@@ -3087,6 +3055,41 @@ async function loadDashboard() {
 
         authorInfo.textContent =
             `Welcome, ${authorName} | ${user.email}`;
+
+        const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("reference_no")
+            .eq("id", user.id)
+            .single();
+
+        if (profileError || !profile?.reference_no) {
+            console.error("Author reference lookup error:", profileError);
+            showDashboardMessage(
+                "Your registration reference number could not be loaded. Please contact the conference administrator.",
+                true
+            );
+            return;
+        }
+
+        const authorReferenceNumber = profile.reference_no;
+        const referenceNumberElement = document.getElementById("authorReferenceNumber");
+        const referenceFilenameElement = document.getElementById("authorReferenceFilename");
+        const copyReferenceButton = document.getElementById("copyAuthorReferenceBtn");
+
+        if (referenceNumberElement) referenceNumberElement.textContent = authorReferenceNumber;
+        if (referenceFilenameElement) referenceFilenameElement.textContent = authorReferenceNumber + ".pdf";
+        if (copyReferenceButton) {
+            copyReferenceButton.disabled = false;
+            copyReferenceButton.onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(authorReferenceNumber);
+                    copyReferenceButton.textContent = "Copied";
+                    setTimeout(() => copyReferenceButton.textContent = "Copy reference", 1800);
+                } catch (copyError) {
+                    alert("Copy failed. Please copy this reference manually: " + authorReferenceNumber);
+                }
+            };
+        }
 
         const { data: submissions, error } = await supabase
             .from("submissions")
