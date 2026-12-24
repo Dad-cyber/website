@@ -682,6 +682,9 @@ let subcategorySelect = document.getElementById("subcategory");
 let user = null;
 let n = 0;
 
+// Keep submission disabled until the signed-in author's permanent reference is loaded.
+btn.disabled = true;
+
 // --------------------------------------------------
 // 2. APPROVED CATEGORIES AND TOPICS
 // --------------------------------------------------
@@ -930,6 +933,7 @@ async function init() {
     }
 
     user.reference_no = profile.reference_no;
+    btn.disabled = false;
     document.getElementById("submissionReferenceNumber").textContent = profile.reference_no;
     document.getElementById("requiredPdfFilename").textContent = profile.reference_no + ".pdf";
 
