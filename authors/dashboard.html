@@ -2930,7 +2930,8 @@ function displaySubmission(submission) {
 
                 <button type="button"
                         class="secondary-action"
-                        data-resubmit-submission-id="${escapeHTML(submission.id)}">
+                        data-resubmit-submission-id="${escapeHTML(submission.id)}"
+                        data-reference-no="${reference}">
                     Resubmit Revised PDF
                 </button>
 
@@ -3860,7 +3861,7 @@ async function validateRevisedPDF(file) {
    19. RESUBMIT REVISED PDF
 ========================================================= */
 
-async function resubmitRevisedPDF(submissionId, button) {
+async function resubmitRevisedPDF(submissionId, referenceNo, button) {
     if (!submissionId) {
         alert("Submission reference is missing.");
         return;
@@ -3889,6 +3890,14 @@ async function resubmitRevisedPDF(submissionId, button) {
             button.textContent = "Validating PDF...";
 
             await validateRevisedPDF(selectedFile);
+
+            const requiredRevisedFilename = referenceNo + ".pdf";
+            if (!referenceNo || selectedFile.name !== requiredRevisedFilename) {
+                throw new Error(
+                    "Incorrect PDF filename. Rename the revised file to exactly: " +
+                    (referenceNo ? requiredRevisedFilename : "your BIO-CHIP registration reference + .pdf")
+                );
+            }
 
             const confirmation = window.confirm(
                 "You are about to upload a revised PDF for this abstract.\n\n" +
@@ -4068,8 +4077,11 @@ if (submissionsList) {
                     "data-resubmit-submission-id"
                 );
 
+            const referenceNo = resubmitButton.getAttribute("data-reference-no");
+
             await resubmitRevisedPDF(
                 submissionId,
+                referenceNo,
                 resubmitButton
             );
 
