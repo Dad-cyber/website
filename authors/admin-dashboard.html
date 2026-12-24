@@ -97,7 +97,7 @@ input,select,textarea{width:100%;border:1px solid #cbd5df;border-radius:7px;padd
   <div class="mobile-section"><div class="mobile-section-header" onclick="toggleSection(this)">Conference <span class="mobile-chevron">▾</span></div><div class="mobile-sub"><a href="/conference/about/">About</a><a href="/conference/committee/">Organizing Committee</a><a href="/conference/venue/">Venue</a></div></div>
   <a href="/contact/" class="mobile-top-link">Contact</a><a href="/attendees/registration/" class="mobile-register">Register Now →</a>
 </div></div>
-<div class="admin-actions"><a class="btn light" href="dashboard.html">Author Portal</a><button id="refreshBtn" class="light">Refresh</button><button id="exportBtn" class="light">Export CSV</button><button id="signOutBtn" class="danger">Sign out</button></div>
+<div class="admin-actions"><a class="btn light" href="dashboard.html">Author Portal</a><button id="refreshBtn" class="light">Refresh</button><button id="exportBtn" class="light">Export CSV</button><button id="zipBtn" class="light" type="button" disabled>Download PDFs (ZIP)</button><button id="signOutBtn" class="danger">Sign out</button></div>
 <main>
 <div id="message" aria-live="polite"></div>
 <section class="stats">
@@ -147,6 +147,7 @@ input,select,textarea{width:100%;border:1px solid #cbd5df;border-radius:7px;padd
 </script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
+import JSZip from "https://cdn.jsdelivr.net/npm/jszip@3.10.1/+esm";
 const SUPABASE_URL = "https://ehtowrvqkjymqggmmqjx.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_xKKs_CoegzhSnq0O94jhUA_XTyqFysa";
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
@@ -176,7 +177,7 @@ async function verifyAdmin() {
 
     if (!isAdmin) {
         $("submissionList").innerHTML = '<div class="empty">Access denied. This account is not authorised to use the admin dashboard.</div>';
-        $("refreshBtn").disabled = $("exportBtn").disabled = true;
+        $("refreshBtn").disabled = $("exportBtn").disabled = $("zipBtn").disabled = true;
         return false;
     }
 
@@ -281,6 +282,10 @@ async function load() {
         cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
 
     if (cats.includes(old)) $("categoryFilter").value = old;
+
+    const availablePdfCount = [...state.files.values()]
+        .reduce((count, files) => count + files.length, 0);
+    $("zipBtn").disabled = availablePdfCount === 0;
 
     render();
 }
@@ -567,6 +572,192 @@ function exportCSV() {
     URL.revokeObjectURL(url);
 }
 
+
+function safeZipPart(value, fallback = "document") {
+    const cleaned = String(value || "")
+        .normalize("NFKD")
+        .replace(/[^A-Za-z0-9_-]+/g, "_")
+        .replace(/^_+|_+$/g, "")
+        .slice(0, 70);
+
+    return cleaned || fallback;
+}
+
+async function downloadPdfsZip() {
+    const button = $("zipBtn");
+    const originalLabel = "Download PDFs (ZIP)";
+
+    if (button.disabled) return;
+
+    const allFiles = [];
+    const submissionsById = new Map(
+        state.submissions.map(submission => [submission.id, submission])
+    );
+
+    for (const [submissionId, files] of state.files.entries()) {
+        const submission = submissionsById.get(submissionId);
+
+        for (const file of files) {
+            allFiles.push({ ...file, submission });
+        }
+    }
+
+    if (!allFiles.length) {
+        message("There are no PDF files available to include in the ZIP.", "error");
+        button.disabled = true;
+        return;
+    }
+
+    allFiles.sort((a, b) => {
+        const refA = String(a.submission?.reference_no || "");
+        const refB = String(b.submission?.reference_no || "");
+        return refA.localeCompare(refB) || Number(a.version || 0) - Number(b.version || 0);
+    });
+
+    button.disabled = true;
+    button.textContent = "Preparing ZIP…";
+
+    const zip = new JSZip();
+    const pdfFolder = zip.folder("PDFs");
+    const usedNames = new Set();
+    const manifestRows = [[
+        "Reference Number",
+        "Abstract Title",
+        "Submission Status",
+        "PDF Version",
+        "Original PDF Filename",
+        "ZIP Filename",
+        "File Size (Bytes)",
+        "Uploaded At",
+        "Archive Result",
+        "Error"
+    ]];
+
+    let downloadedCount = 0;
+    let failedCount = 0;
+
+    try {
+        for (let index = 0; index < allFiles.length; index++) {
+            const file = allFiles[index];
+            const submission = file.submission || {};
+            const reference = submission.reference_no || "REFERENCE-UNAVAILABLE";
+            const version = Number(file.version) || 1;
+
+            message(
+                `Preparing PDF archive: ${index + 1} of ${allFiles.length} files…`,
+                "info"
+            );
+
+            const { data: pdfBlob, error } = await supabase.storage
+                .from("abstract-pdfs")
+                .download(file.storage_path);
+
+            if (error || !pdfBlob) {
+                failedCount++;
+                manifestRows.push([
+                    reference,
+                    submission.title || "",
+                    submission.status || "",
+                    version,
+                    file.original_filename || "",
+                    "",
+                    file.file_size || "",
+                    file.uploaded_at || "",
+                    "Download failed",
+                    error?.message || "No file data returned"
+                ]);
+                continue;
+            }
+
+            const baseName = safeZipPart(reference, "reference");
+            let archiveName = `${baseName}_v${version}.pdf`;
+
+            if (usedNames.has(archiveName)) {
+                archiveName = `${baseName}_${safeZipPart(file.id, "file")}_v${version}.pdf`;
+            }
+
+            if (usedNames.has(archiveName)) {
+                archiveName = `${baseName}_${safeZipPart(file.id, "file")}_${index + 1}_v${version}.pdf`;
+            }
+
+            usedNames.add(archiveName);
+            pdfFolder.file(archiveName, pdfBlob, { compression: "STORE" });
+            downloadedCount++;
+
+            manifestRows.push([
+                reference,
+                submission.title || "",
+                submission.status || "",
+                version,
+                file.original_filename || "",
+                `PDFs/${archiveName}`,
+                file.file_size || pdfBlob.size || "",
+                file.uploaded_at || "",
+                "Included",
+                ""
+            ]);
+        }
+
+        if (!downloadedCount) {
+            throw new Error(
+                "No PDFs could be downloaded. Check the admin Storage permissions and try again."
+            );
+        }
+
+        const manifestCsv = manifestRows
+            .map(row => row.map(csvCell).join(","))
+            .join("\r\n");
+
+        zip.file("PDF-Manifest.csv", "\uFEFF" + manifestCsv, {
+            compression: "STORE"
+        });
+
+        message(
+            `Creating ZIP archive with ${downloadedCount} PDF file(s)…`,
+            "info"
+        );
+
+        const zipBlob = await zip.generateAsync(
+            { type: "blob", compression: "STORE" },
+            metadata => {
+                message(
+                    `Creating ZIP archive: ${Math.round(metadata.percent)}%…`,
+                    "info"
+                );
+            }
+        );
+
+        const objectUrl = URL.createObjectURL(zipBlob);
+        const link = document.createElement("a");
+        link.href = objectUrl;
+        link.download = "BIO-CHIP-2027-PDF-Archive.zip";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 60000);
+
+        if (failedCount) {
+            message(
+                `ZIP downloaded with ${downloadedCount} PDF file(s). ${failedCount} file(s) could not be retrieved; see PDF-Manifest.csv for details.`,
+                "error"
+            );
+        } else {
+            message(
+                `ZIP downloaded successfully with all ${downloadedCount} PDF file(s), including previous versions.`,
+                "success"
+            );
+        }
+    } catch (error) {
+        console.error("PDF ZIP export failed:", error);
+        message(error.message || "Unable to create the PDF ZIP archive.", "error");
+    } finally {
+        button.textContent = originalLabel;
+        button.disabled = [...state.files.values()]
+            .reduce((count, files) => count + files.length, 0) === 0;
+    }
+}
+
 async function signOut() {
     const { error } = await supabase.auth.signOut();
 
@@ -601,6 +792,7 @@ $("refreshBtn").addEventListener("click", async () => {
 });
 
 $("exportBtn").addEventListener("click", exportCSV);
+$("zipBtn").addEventListener("click", downloadPdfsZip);
 $("signOutBtn").addEventListener("click", signOut);
 
 (async () => {
