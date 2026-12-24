@@ -559,6 +559,14 @@ button:disabled{opacity:.55;cursor:not-allowed}
 }
 @media (max-width:700px){.nav{display:none!important}.hamburger{display:flex!important}}
 
+
+.author-reference-panel{margin:18px 0 22px;padding:20px 22px;border:1px solid rgba(255,209,139,.48);border-radius:14px;background:linear-gradient(135deg,rgba(255,155,56,.12),rgba(255,255,255,.045));}
+.author-reference-label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#ffd18b}
+.author-reference-number{font-size:clamp(24px,4vw,32px);font-weight:800;letter-spacing:.06em;color:#fff;margin:6px 0}
+.author-reference-help{font-size:13px;color:#c0cfdd;margin:4px 0 10px}
+.author-reference-filename{display:inline-block;padding:7px 11px;border:1px dashed rgba(255,209,139,.55);border-radius:7px;color:#ffe0ae;font-weight:700;font-family:monospace}
+#copyAuthorReferenceBtn{margin-left:10px}
+@media(max-width:600px){#copyAuthorReferenceBtn{margin:12px 0 0;display:block}}
 </style></head><body>
 
 <header class="header">
@@ -710,6 +718,13 @@ button:disabled{opacity:.55;cursor:not-allowed}
       <h1>Author Dashboard</h1>
       <p>BIO-LOC 2027 — Abstract Submission Portal</p>
       <p id="authorInfo">Loading author information...</p>
+      <section id="authorReferencePanel" class="author-reference-panel" aria-live="polite">
+        <div class="author-reference-label">Your BIO-CHIP 2027 Registration Reference</div>
+        <div class="author-reference-number" id="authorReferenceNumber">Loading reference…</div>
+        <p class="author-reference-help">Use this permanent reference number as the exact filename of your abstract PDF.</p>
+        <div class="author-reference-filename" id="authorReferenceFilename">Please wait…</div>
+        <button type="button" class="secondary-action" id="copyAuthorReferenceBtn" disabled>Copy reference</button>
+      </section>
     </header>
 
     <div class="dashboard-actions">
@@ -1425,7 +1440,39 @@ const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {auth:{per
 //         authorInfo.textContent =
 //             `Welcome, ${authorName} | ${user.email}`;
 
-//         const { data: submissions, error } = await supabase
+//         const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("reference_no")
+            .eq("id", user.id)
+            .single();
+
+        if (profileError || !profile?.reference_no) {
+            console.error("Author reference lookup error:", profileError);
+            showDashboardMessage("Your registration reference number could not be loaded. Please contact the conference administrator.", true);
+            return;
+        }
+
+        const authorReferenceNumber = profile.reference_no;
+        const referenceNumberElement = document.getElementById("authorReferenceNumber");
+        const referenceFilenameElement = document.getElementById("authorReferenceFilename");
+        const copyReferenceButton = document.getElementById("copyAuthorReferenceBtn");
+
+        if (referenceNumberElement) referenceNumberElement.textContent = authorReferenceNumber;
+        if (referenceFilenameElement) referenceFilenameElement.textContent = authorReferenceNumber + ".pdf";
+        if (copyReferenceButton) {
+            copyReferenceButton.disabled = false;
+            copyReferenceButton.onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(authorReferenceNumber);
+                    copyReferenceButton.textContent = "Copied";
+                    setTimeout(() => copyReferenceButton.textContent = "Copy reference", 1800);
+                } catch (copyError) {
+                    alert("Copy failed. Please copy this reference manually: " + authorReferenceNumber);
+                }
+            };
+        }
+
+        const { data: submissions, error } = await supabase
 //             .from("submissions")
 //             .select(`
 //                 id,
